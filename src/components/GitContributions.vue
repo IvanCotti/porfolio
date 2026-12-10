@@ -192,14 +192,6 @@ export default {
   padding-bottom: 5px;
   background: #121212c0;
   color: white;
-  transition: all 0.3s ease-in-out;
-}
-
-.git-contributions:hover {
-  border: solid 2px #ffffff;
-  border-radius: 5px;
-  box-shadow: 0px 0px 20px rgb(var(--v-theme-primary));
-  cursor: pointer;
 }
 
 .contribute-calendar {

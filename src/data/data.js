@@ -20,7 +20,6 @@ export default {
       { name: 'Python', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg', url: 'https://www.python.org/' },
       { name: 'Kotlin', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg', url: 'https://kotlinlang.org/' },
       { name: 'PHP', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg', url: 'https://www.php.net/' },
-      { name: 'C++', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg', url: 'https://isocpp.org/' },
       { name: 'Haskell', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/haskell/haskell-original.svg', url: 'https://www.haskell.org/' },
     ],
     frameworks: [
@@ -30,9 +29,9 @@ export default {
       { name: 'Astro', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/astro/astro-original.svg', url: 'https://astro.build/' },
     ],
     frontend_libs: [
+      { name: 'TailwindCSS', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg', url: 'https://tailwindcss.com/' },
       { name: 'MUI', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/materialui/materialui-original.svg', url: 'https://mui.com/' },
       { name: 'Vuetify', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vuetify/vuetify-original.svg', url: 'https://vuetifyjs.com/' },
-      { name: 'TailwindCSS', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg', url: 'https://tailwindcss.com/' },
       { name: 'Semantic UI', logo: 'https://raw.githubusercontent.com/Semantic-Org/Semantic-UI-React/master/docs/public/logo.png', url: 'https://semantic-ui.com/' },
       { name: 'Bootstrap', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg', url: 'https://getbootstrap.com/' },
     ],
@@ -48,7 +47,8 @@ export default {
     databases: [
       { name: 'MySQL', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg', url: 'https://www.mysql.com/' },
       { name: 'MariaDB', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mariadb/mariadb-original.svg', url: 'https://mariadb.org/' },
-      { name: 'AWS RDS', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg', url: 'https://aws.amazon.com/rds/' },
+      { name: 'PostgreSQL', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg', url: 'https://www.postgresql.org/' },
+      { name: 'MongoDB', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg', url: 'https://www.mongodb.com/' },
     ],
     management: [
       { name: 'Jira', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jira/jira-original.svg', url: 'https://www.atlassian.com/software/jira' },
@@ -58,9 +58,9 @@ export default {
     ],
     tools: [
       { name: 'Docker', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg', url: 'https://www.docker.com/' },
-      { name: 'Docker Compose', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg', url: 'https://docs.docker.com/compose/' },
+      { name: 'Azure', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azure/azure-original.svg', url: 'https://azure.microsoft.com/' },
       { name: 'Sonarqube', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sonarqube/sonarqube-original.svg', url: 'https://www.sonarqube.org/' },
-      { name: 'Postman', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg', url: 'https://www.postman.com/' },
+      { name: 'Oracle VirtualBox', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/oracle/oracle-original.svg', url: 'https://www.virtualbox.org/' },
     ]
   },
   translations: {
@@ -85,19 +85,31 @@ export default {
       },
       experience: [
         {
+          role: 'Desarrollador & Analista de Ciberseguridad',
+          company: 'Avanti Global',
+          period: '2026 - Presente',
+          tasks: [
+            'Automatización de procesos y desarrollo de herramientas full-stack para optimizar tareas operativas y de ciberseguridad.',
+            'Gestión de proyectos y coordinación de equipos desde la planificación hasta la implementación.',
+            'Análisis de procesos, resolución de problemas y mejora continua de soluciones de software.',
+            'Implementación e integración segura de agentes y soluciones basadas en inteligencia artificial.'
+          ]
+        },
+        {
           role: 'Desarrollador de Software Freelance',
           company: 'Autónomo',
           period: '2024 - Presente',
           tasks: [
             'Diseño y desarrollo de sitios web responsivos y landing pages de alto impacto.',
             'Implementación, integración y despliegue de APIs RESTful.',
+            'Automatización de procesos y tareas repetitivas mediante soluciones de software a medida.',
             'Optimización de rendimiento y SEO para aplicaciones web.'
           ]
         },
         {
           role: 'Desarrollador de Software',
           company: 'Centro de Ingeniería de Ciberdefensa (CIC) - Ministerio de Defensa',
-          period: '2020 - Presente',
+          period: '2022 - 2026',
           tasks: [
             'Desarrollo y mantenimiento evolutivo de sistemas internos críticos.',
             'Diseño de interfaces de usuario (UI) y experiencia de usuario (UX).',
@@ -120,9 +132,9 @@ export default {
       ],
       education: {
         institution: 'Universidad Nacional de San Martín ',
-        period: '2023 - Presente',
+        period: '2023 - 2026',
         degree: 'Tecnicatura Universitaria en Programación Informática',
-        status: 'Estudiante Avanzado (Último Año)'
+        status: 'Terminado'
       }
     },
     en: {
@@ -146,19 +158,31 @@ export default {
       },
       experience: [
         {
+          role: 'Developer & Cybersecurity Analyst',
+          company: 'Avanti Global',
+          period: '2026 - Present',
+          tasks: [
+            'Process automation and development of full-stack tools to optimize operational and cybersecurity tasks.',
+            'Project management and team coordination from planning through implementation.',
+            'Process analysis, problem-solving, and continuous improvement of software solutions.',
+            'Secure implementation and integration of agents and AI-based solutions.'
+          ]
+        },
+        {
           role: 'Freelance Software Developer',
           company: 'Self-employed',
           period: '2024 - Present',
           tasks: [
             'Design and development of responsive websites and high-impact landing pages.',
             'Implementation, integration, and deployment of RESTful APIs.',
+            'Automation of processes and repetitive tasks through custom software solutions.',
             'Performance optimization and SEO for web applications.'
           ]
         },
         {
           role: 'Software Developer',
           company: 'Cyberdefense Engineering Center (CIC) - Ministry of Defense',
-          period: '2020 - Present',
+          period: '2022 - 2026',
           tasks: [
             'Development and evolutionary maintenance of critical internal systems.',
             'User Interface (UI) and User Experience (UX) design.',
@@ -181,9 +205,9 @@ export default {
       ],
       education: {
         institution: 'National University of San Martín ',
-        period: '2023 - Present',
+        period: '2023 - 2026',
         degree: 'University Technician in Computer Programming',
-        status: 'Advanced Student (Final Year)'
+        status: 'Finished'
       }
     }
   }

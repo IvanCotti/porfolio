@@ -15,26 +15,24 @@
 
   <v-divider></v-divider>
 
-  <section class="py-16 fade-section">
-    <GitContributions class="ma-auto mb-8" />
-  </section>
-
-  <section class="mb-16 fade-section">
+  <section class="mt-16 mb-16 fade-section">
     <h3 class="text-h4 font-weight-bold mb-8 text-primary">{{ t.sections.experience }}</h3>
 
     <v-timeline side="end" align="start" density="comfortable" line-color="tertiary">
 
       <v-timeline-item dot-color="primary" size="small" v-for="(job, index) in t.experience" :key="index">
         <v-card variant="flat" class="bg-transparent">
-          <v-card-title class="text-h6 font-weight-bold px-0 pt-0 text-wrap">{{ job.role }}</v-card-title>
+          <div class="experience-heading">
+            <v-card-title class="text-h6 font-weight-bold pa-0 text-wrap">{{ job.role }}</v-card-title>
+            <div class="experience-period text-h6 text-medium-emphasis font-weight-medium text-uppercase tracking-wider">
+              {{ job.period }}
+            </div>
+          </div>
           <v-card-subtitle class="px-0 text-subtitle-1 text-high-emphasis opacity-100 mb-1">
             {{ job.company }}
           </v-card-subtitle>
-          <v-card-text class="px-0 pb-0">
-            <div class="text-caption text-medium-emphasis mb-3 font-weight-medium text-uppercase tracking-wider">
-              {{ job.period }}
-            </div>
-            <ul class="ml-5 pl-4 text-body-1 text-medium-emphasis custom-list">
+          <v-card-text>
+            <ul class="text-body-1 text-medium-emphasis custom-list">
               <li v-for="(task, i) in job.tasks" :key="i" class="mb-2">{{ task }}</li>
             </ul>
           </v-card-text>
@@ -59,6 +57,10 @@
         </v-card>
       </div>
     </div>
+  </section>
+
+  <section class="py-16 fade-section">
+    <GitContributions class="ma-auto mb-8" />
   </section>
 </template>
 
@@ -215,17 +217,42 @@ main section:not(.hero) {
 
 .v-timeline {
   background: rgb(var(--v-theme-surface));
-  border-radius: 1em;
 }
 
-.v-timeline-divider__dot,
+.v-timeline--vertical.v-timeline {
+  row-gap: 0;
+}
+
 .v-timeline-item__body {
-  transition: all 0.3s ease;
+  width: 100%;
+  max-width: none;
+  padding-block-start: 24px !important;
+  position: relative;
+}
+
+.v-timeline-item__body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(270deg, rgba(var(--v-theme-primary), 0.2), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.v-timeline-item__body > .v-card {
+  position: relative;
+  z-index: 1;
+}
+
+.v-timeline-item:hover .v-timeline-item__body::before {
+  opacity: 1;
 }
 
 .v-timeline-item .v-timeline-divider__dot {
   height: unset !important;
   width: unset !important;
+  transition: transform 0.3s ease;
 }
 
 .v-timeline-item:hover .v-timeline-divider__dot {
@@ -238,12 +265,11 @@ main section:not(.hero) {
   width: unset !important;
 }
 
-.v-timeline-item:hover .v-timeline-item__body {
-  transform: translateX(1em);
-}
-
 .custom-list {
   list-style-type: square;
+  background: #00000030;
+  border: 1px solid #ffffff30;
+  padding: 0.5em 3em;
 }
 
 .custom-list li::marker {
@@ -252,6 +278,26 @@ main section:not(.hero) {
 
 .tracking-wider {
   letter-spacing: 0.1em;
+}
+
+.experience-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.25rem;
+  padding-right: 2em;
+}
+
+.experience-heading .v-card-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.experience-period {
+  flex-shrink: 0;
+  text-align: right;
+  white-space: nowrap;
 }
 
 .skills .skill {

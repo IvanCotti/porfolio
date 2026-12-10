@@ -38,7 +38,7 @@
 
   <div v-if="showMap" class="analyzer-map-container draggable" ref="mapContainer"
     @mousedown="startDrag($event, 'mapContainer')" :style="positions.mapContainer">
-    <div class="d-flex justify-space-between text-white w-100 px-2 py-1 drag-handle">
+    <div class="d-flex justify-space-between text-high-emphasis w-100 px-2 py-1 drag-handle">
       <div class="d-flex align-center ga-2">
         <img src="https://flagcdn.com/w40/ar.png" alt="ar" width="32" height="24" />
         <span>San Martín, Buenos Aires</span>
@@ -239,7 +239,7 @@ export default {
 
     queueMessageKeyValue(key, value) {
       const formattedKey = `<span class="text-cyan">${key}:</span>`
-      const formattedValue = `<span class="text-white">${value}</span>`
+      const formattedValue = `<span class="text-high-emphasis">${value}</span>`
       this.queueMessage(`  ${formattedKey} ${formattedValue}`, "raw")
     },
 
@@ -351,8 +351,8 @@ export default {
 .analyzer-console {
   width: 500px;
   box-shadow: 0 0 20px rgba(var(--v-theme-primary), 0.1);
-  background-color: #0c0c0c;
-  border: 1px solid #333;
+  background-color: rgb(var(--v-theme-surface));
+  border: 1px solid rgba(var(--v-theme-on-surface), 0.2);
   border-radius: 8px;
   display: flex;
   flex-direction: column;
@@ -367,8 +367,8 @@ export default {
   width: 500px;
   height: var(--map-height);
   box-shadow: 0 0 20px rgba(var(--v-theme-primary), 0.1);
-  background: #0c0c0c;
-  border: 1px solid #333;
+  background: rgb(var(--v-theme-surface));
+  border: 1px solid rgba(var(--v-theme-on-surface), 0.2);
   overflow: hidden;
   transition: all 1s ease;
   position: absolute;
@@ -381,10 +381,10 @@ export default {
   position: absolute;
   bottom: calc(var(--map-height) + 2em);
   right: 1em;
-  background-color: #0c0c0c;
-  border: 1px solid #333;
+  background-color: rgb(var(--v-theme-surface));
+  border: 1px solid rgba(var(--v-theme-on-surface), 0.2);
   padding: 8px;
-  color: #fff;
+  color: rgb(var(--v-theme-on-surface));
   box-shadow: 0 0 20px rgba(var(--v-theme-primary), 0.1);
 }
 
@@ -424,6 +424,8 @@ export default {
 .analyzer-map-container,
 .uni-container {
   animation: deploy 0.3s ease-out;
+  color: rgb(var(--v-theme-on-surface));
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
 }
 
 @keyframes deploy {
@@ -442,20 +444,26 @@ export default {
   position: absolute;
   width: calc(100% - 8px);
   height: calc(100% - 8px);
-  background: radial-gradient(circle at 50% 50%, transparent, #000000c9);
+  background: radial-gradient(circle at 50% 50%, transparent, rgba(var(--v-theme-surface), 0.85));
+  transition: background 0.3s ease;
 }
 
 .map-view {
   width: 100%;
   height: 100%;
-  border: 1px solid #333;
+  border: 1px solid rgba(var(--v-theme-on-surface), 0.2);
+  transition: border-color 0.3s ease;
+}
+
+:deep(.maplibregl-canvas) {
+  transition: filter 0.3s ease;
 }
 
 :deep(.map-marker) {
   width: 50px;
   height: 50px;
   border: 1px solid rgb(var(--v-theme-primary));
-  background-color: #0c0c0c90;
+  background-color: rgba(var(--v-theme-surface), 0.65);
   position: relative;
 }
 
@@ -475,11 +483,12 @@ export default {
 
 
 .console-header {
-  background-color: #1a1a1a;
+  background-color: rgba(var(--v-theme-on-surface), 0.06);
   padding: 8px 12px;
   display: flex;
   align-items: center;
-  border-bottom: 1px solid #333;
+  border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.2);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .dot {
@@ -503,7 +512,7 @@ export default {
 
 .title {
   margin-left: auto;
-  color: #666;
+  color: rgba(var(--v-theme-on-surface), 0.55);
   font-size: 12px;
   letter-spacing: 1px;
 }
@@ -512,7 +521,7 @@ export default {
   padding: 16px;
   height: 400px;
   overflow-y: auto;
-  color: #ffffff54;
+  color: rgba(var(--v-theme-on-surface), 0.65);
   font-size: 16px;
   line-height: 1.5;
 }
@@ -522,11 +531,11 @@ export default {
 }
 
 .console-body::-webkit-scrollbar-track {
-  background: #0c0c0c;
+  background: rgb(var(--v-theme-surface));
 }
 
 .console-body::-webkit-scrollbar-thumb {
-  background: #4141418e;
+  background: rgba(var(--v-theme-on-surface), 0.3);
   border-radius: 4px;
 }
 
